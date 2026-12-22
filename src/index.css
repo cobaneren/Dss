@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Silkscreen", "Pixelify Sans", monospace;
+  --font-body: "Pixelify Sans", "Silkscreen", monospace;
+  --font-mono: "Silkscreen", "Pixelify Sans", monospace;
+
+  --color-void: #0d0a1c;
+  --color-ink: #100c22;
+  --color-plum: #1b1538;
+  --color-plum-light: #261d4d;
+  --color-plum-deep: #130e29;
+  --color-ivory: #fff7e8;
+  --color-ivory-muted: #c7bede;
+  --color-gold: #f4c258;
+  --color-gold-bright: #ffe08a;
+  --color-gold-deep: #b88224;
+  --color-ruby: #f43f5e;
+  --color-turquoise: #2dd4bf;
+  --color-fire: #ff6b35;
+  --color-water: #22d3ee;
+  --color-earth: #4ade80;
+  --color-wind: #c084fc;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #0d0a1c;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0d0a1c;
+  font-family: var(--font-body);
+  color: #fff7e8;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: never;
+}
+
+#phaser-root canvas {
+  display: block;
+  touch-action: none;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+.pixelated {
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hard-pixel carved grimoire frame theme — subtle pixel texture, ornate gold bevel, ZERO backdrop-filter */
+.grimoire-panel {
+  background-color: #1c153a;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 247, 232, 0.025) 0px,
+      rgba(255, 247, 232, 0.025) 2px,
+      transparent 2px,
+      transparent 8px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(10, 6, 22, 0.16) 0px,
+      rgba(10, 6, 22, 0.16) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  border: 4px solid #100c22;
+  border-radius: 0;
+  box-shadow:
+    inset 0 4px 0 #3f3078,
+    inset 4px 0 0 #312561,
+    inset 0 -4px 0 #100b21,
+    inset -4px 0 0 #140e29,
+    inset 0 0 0 6px rgba(244, 194, 88, 0.16),
+    0 0 0 2px #f4c258,
+    0 0 0 4px #8f5b12,
+    0 0 0 7px #100c22,
+    0 12px 0 #090616;
+}
+
+.grimoire-well {
+  background-color: #120d26;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 247, 232, 0.02) 0px,
+      rgba(255, 247, 232, 0.02) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+  border: 3px solid #100c22;
+  border-radius: 0;
+  box-shadow:
+    inset 0 3px 0 #090615,
+    inset 3px 0 0 #0c081a,
+    inset 0 -2px 0 #312561,
+    inset -2px 0 0 #261c4d;
+}
+
+.grimoire-dock {
+  background-color: #1e163f;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 247, 232, 0.03) 0px,
+      rgba(255, 247, 232, 0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  border: 3px solid #100c22;
+  border-radius: 0;
+  box-shadow:
+    inset 0 3px 0 #42327d,
+    inset 0 -3px 0 #100b21,
+    0 0 0 2px #f4c258,
+    0 0 0 4px #8f5b12,
+    0 0 0 6px #100c22,
+    0 8px 0 #090616;
+}
+
+.grimoire-btn-gold {
+  background: linear-gradient(180deg, #ffe08a 0%, #ffe08a 42%, #f4c258 42%, #f4c258 78%, #d49326 78%, #d49326 100%);
+  color: #161029;
+  border: 3px solid #100c22;
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px 0 #fff8dc,
+    inset -2px -2px 0 #a36a14,
+    0 4px 0 #0a0616;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+}
+
+.grimoire-btn-gold:hover {
+  filter: brightness(1.08);
+}
+
+.grimoire-btn-gold:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 2px 2px 0 #fff8dc,
+    inset -2px -2px 0 #a36a14,
+    0 1px 0 #0a0616;
+}
+
+.grimoire-btn-turquoise {
+  background: linear-gradient(180deg, #8afaf0 0%, #8afaf0 42%, #2dd4bf 42%, #2dd4bf 78%, #0f9688 78%, #0f9688 100%);
+  color: #0e1624;
+  border: 3px solid #100c22;
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px 0 #e6fffa,
+    inset -2px -2px 0 #0b6e64,
+    0 4px 0 #0a0616;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+}
+
+.grimoire-btn-turquoise:hover {
+  filter: brightness(1.08);
+}
+
+.grimoire-btn-turquoise:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 2px 2px 0 #e6fffa,
+    inset -2px -2px 0 #0b6e64,
+    0 1px 0 #0a0616;
+}
+
+.grimoire-btn-plum {
+  background: linear-gradient(180deg, #3a2d70 0%, #3a2d70 46%, #281e52 46%, #281e52 100%);
+  color: #fff7e8;
+  border: 3px solid #100c22;
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px 0 #564596,
+    inset -2px -2px 0 #15102b,
+    0 4px 0 #0a0616;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+}
+
+.grimoire-btn-plum:hover {
+  filter: brightness(1.12);
+}
+
+.grimoire-btn-plum:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 2px 2px 0 #564596,
+    inset -2px -2px 0 #15102b,
+    0 1px 0 #0a0616;
+}
+
+.grimoire-btn-crimson {
+  background: linear-gradient(180deg, #fb7185 0%, #fb7185 42%, #e11d48 42%, #e11d48 80%, #9f1239 80%, #9f1239 100%);
+  color: #fff7e8;
+  border: 3px solid #100c22;
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px 0 #fecdd3,
+    inset -2px -2px 0 #700d28,
+    0 4px 0 #0a0616;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+}
+
+.grimoire-btn-crimson:hover {
+  filter: brightness(1.08);
+}
+
+.grimoire-btn-crimson:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 2px 2px 0 #fecdd3,
+    inset -2px -2px 0 #700d28,
+    0 1px 0 #0a0616;
+}
+
+.boon-card {
+  border: 3px solid #100c22;
+  border-radius: 0;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 240, 185, 0.24),
+    inset -3px -3px 0 rgba(9, 6, 20, 0.55),
+    0 0 0 2px rgba(244, 194, 88, 0.35),
+    0 6px 0 #090616;
+  transition: transform 90ms steps(2), box-shadow 90ms steps(2);
+}
+
+.boon-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 240, 185, 0.42),
+    inset -3px -3px 0 rgba(9, 6, 20, 0.55),
+    0 0 0 2px #f4c258,
+    0 10px 0 #090616;
+}
+
+.boon-card:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 240, 185, 0.24),
+    inset -3px -3px 0 rgba(9, 6, 20, 0.55),
+    0 0 0 2px #f4c258,
+    0 2px 0 #090616;
+}
+
+.hud-text-stroke {
+  text-shadow:
+    0 2px 0 #100c22,
+    0 -2px 0 #100c22,
+    2px 0 0 #100c22,
+    -2px 0 0 #100c22,
+    2px 2px 0 #100c22,
+    -2px 2px 0 #100c22,
+    0 4px 0 #090616;
+}
+
+.title-text-stroke {
+  text-shadow:
+    0 4px 0 #100c22,
+    0 -3px 0 #100c22,
+    3px 0 0 #100c22,
+    -3px 0 0 #100c22,
+    3px 4px 0 #100c22,
+    -3px 4px 0 #100c22,
+    0 7px 0 #090616;
+}
+
+.inked-bar {
+  border: 3px solid #100c22;
+  border-radius: 0;
+  box-shadow:
+    inset 0 2px 0 #0b0718,
+    0 3px 0 #090616;
+}
+
+/* Chunky retro pixel slider (WebKit / iPad Safari & Chromium) */
+.grimoire-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 0;
+  background: #120d26;
+  border: 3px solid #100c22;
+  box-shadow: inset 0 2px 0 #090616;
+  outline: none;
+  cursor: pointer;
+}
+
+.grimoire-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: linear-gradient(180deg, #ffe08a 0%, #ffe08a 45%, #f4c258 45%, #f4c258 100%);
+  border: 3px solid #100c22;
+  box-shadow: inset 2px 2px 0 #fff8dc, 0 2px 0 #090616;
+  cursor: pointer;
+}
+
+.grimoire-slider-teal::-webkit-slider-thumb {
+  background: linear-gradient(180deg, #8afaf0 0%, #8afaf0 45%, #2dd4bf 45%, #2dd4bf 100%);
+}
+
+.grimoire-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: linear-gradient(180deg, #ffe08a 0%, #ffe08a 45%, #f4c258 45%, #f4c258 100%);
+  border: 3px solid #100c22;
+  box-shadow: inset 2px 2px 0 #fff8dc, 0 2px 0 #090616;
+  cursor: pointer;
+}
+
+.grimoire-slider-teal::-moz-range-thumb {
+  background: linear-gradient(180deg, #8afaf0 0%, #8afaf0 45%, #2dd4bf 45%, #2dd4bf 100%);
+}
+
+/* Stepped pixel title backdrop vignette (no smooth radial gradient blur) */
+.pixel-vignette-bg {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(9, 6, 20, 0.22) 0px,
+      rgba(9, 6, 20, 0.22) 4px,
+      rgba(9, 6, 20, 0.08) 4px,
+      rgba(9, 6, 20, 0.08) 8px
+    );
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 140ms steps(4) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-pop,
+  .boon-card,
+  .grimoire-btn-gold,
+  .grimoire-btn-turquoise,
+  .grimoire-btn-plum,
+  .grimoire-btn-crimson {
+    animation: none;
+    transition: none;
+  }
+  .boon-card:hover {
+    transform: none;
+  }
+}

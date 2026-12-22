@@ -1,0 +1,6 @@
+{
+  "name": "Simya Grimoire",
+  "description": "Stylized top-down alchemy survival roguelite with free uncapped element merging, crisp geometric spellcraft, and readable bullet-hell combat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
